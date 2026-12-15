@@ -1,0 +1,252 @@
+.notes,
+.table,
+.glossary {
+  padding: 24px 26px;
+}
+.notes {
+  margin-top: var(--gap);
+}
+.notes ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 0;
+  margin: 22px 0;
+}
+.notes li {
+  display: flex;
+  gap: 12px;
+  color: var(--soft);
+  line-height: 1.65;
+  counter-increment: step;
+}
+.notes li::before {
+  content: counter(step);
+  background: var(--wash);
+  color: var(--brand);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.detail,
+.traits {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+}
+.detail p,
+.glossary p {
+  margin: 7px 0;
+}
+details {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.traits {
+  margin-top: 20px;
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.traits b {
+  color: var(--soft);
+  margin-left: 6px;
+}
+.traits a {
+  margin-left: auto;
+  color: var(--brand);
+}
+.catalog,
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+.lesson,
+.stats .card {
+  padding: 22px;
+}
+.lesson {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  color: var(--text);
+}
+.lesson .row {
+  font-size: 12px;
+  color: var(--muted);
+  width: 100%;
+  flex-wrap: wrap;
+}
+.lesson h2 {
+  margin: 22px 0 6px;
+  font-size: 22px;
+}
+.lesson p {
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.lesson .text-link {
+  margin-top: auto;
+}
+.lesson:hover {
+  background: var(--sub);
+  border-color: var(--brand);
+  color: var(--text);
+}
+.glossary article + article {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.stats {
+  margin-bottom: var(--gap);
+}
+.stats strong {
+  display: block;
+  font-size: 28px;
+  color: var(--brand);
+  margin-top: 12px;
+}
+.table {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+th,
+td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-weight: 600;
+}
+thead {
+  background: var(--sub);
+}
+td,
+.table p {
+  color: var(--muted);
+}
+.table p {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.quiz {
+  max-width: 720px;
+  margin: 40px auto;
+}
+.quiz h1 {
+  margin: 18px 0 26px;
+}
+.quiz section {
+  padding: 30px;
+}
+.quiz h2 {
+  font-size: 21px;
+  margin: 12px 0 23px;
+}
+.option {
+  padding: 14px 16px;
+  margin: 10px 0;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+.option:disabled {
+  opacity: 1;
+}
+.success,
+.error {
+  color: var(--green);
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 7%, var(--panel));
+}
+.error {
+  color: var(--pink);
+}
+.quiz .actions,
+#feedback p {
+  margin: 20px 0;
+}
+#feedback strong {
+  color: var(--soft);
+}
+@media (max-width: 1100px) {
+  .catalog,
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .notes,
+  .table,
+  .glossary,
+  .quiz section {
+    padding: 18px;
+  }
+  .notes ol,
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .notes,
+  .glossary {
+    font-size: 14px;
+  }
+  .table {
+    padding: 14px;
+  }
+  th,
+  td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+  .traits {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .stats .card {
+    padding: 16px;
+    font-size: 13px;
+  }
+  .stats strong {
+    font-size: 23px;
+  }
+}
+@media (max-width: 540px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  th,
+  td {
+    font-size: 12px;
+    padding: 10px 4px;
+    overflow-wrap: anywhere;
+  }
+  .table .text-link {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .table h2,
+  .notes h2 {
+    font-size: 16px;
+  }
+  .traits {
+    flex-wrap: wrap;
+  }
+}
