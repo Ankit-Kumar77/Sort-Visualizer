@@ -48,7 +48,7 @@ export function guide(item) {
     <div class="explanation">${icon('Lightbulb', 20)}<span id="explain"></span></div>
   </section>
   <section class="card complexity">
-    <div class="row between"><h2>${icon('Clock3', 19)}Complexity</h2><a class="icon" href="#learn/glossary" aria-label="About complexity" title="About complexity">${icon('Info', 17)}</a></div>
+    <div class="row between"><h2>${icon('Clock3', 19)}Complexity</h2><a class="icon" href="/learn/glossary" aria-label="About complexity" title="About complexity">${icon('Info', 17)}</a></div>
     <div class="costs">${properties.map((label, i) => `<div>${label}<strong>${item.cost[i]}</strong></div>`).join('')}</div>
     ${item.note ? `<p class="small">${item.note}</p>` : ''}
   </section></aside>`

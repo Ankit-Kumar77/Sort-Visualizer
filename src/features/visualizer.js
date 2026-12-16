@@ -37,18 +37,18 @@ function controls() {
 function notes(item) {
   return `<section class="card notes">
   <div class="row between"><h2>${icon('BookOpen', 20)}How it works</h2>
-  <a class="text-link" href="#practice/${item.id}">Take quiz ${icon('ArrowRight', 16)}</a></div>
+  <a class="text-link" href="/practice/${item.id}">Take quiz ${icon('ArrowRight', 16)}</a></div>
   <ol>${item.steps.map((step) => `<li>${step}</li>`).join('')}</ol>
   <div class="detail"><div><h3>When to use it</h3><p>${item.use}</p></div><div><h3>Try it yourself</h3>
   <p>${item.experiment}</p>
   <button class="text-link" id="example">Load [${item.example.join(', ')}] ${icon('ArrowRight', 15)}</button>
   <details><summary>Show answer</summary><p>${item.answer}</p></details></div></div>
-  <div class="traits"><span>Stable <b>${item.stable ? 'Yes' : 'No'}</b></span><span>In-place <b>${item.inPlace ? 'Yes' : 'No'}</b></span><a href="#learn/glossary">Glossary</a></div></section>`
+  <div class="traits"><span>Stable <b>${item.stable ? 'Yes' : 'No'}</b></span><span>In-place <b>${item.inPlace ? 'Yes' : 'No'}</b></span><a href="/learn/glossary">Glossary</a></div></section>`
 }
 function comparison(items) {
   const rows = [...properties, 'Stable', 'In-place', 'When to use it']
   return `<section class="card table"><h2>${icon('Columns2')}Side by side</h2><table>
-    <thead><tr><th>Property</th>${items.map((l) => `<th><a href="#visualizer/${l.id}">${l.name}</a></th>`).join('')}</tr></thead>
+    <thead><tr><th>Property</th>${items.map((l) => `<th><a href="/sort/${l.id}">${l.name}</a></th>`).join('')}</tr></thead>
     <tbody>${rows.map((title, i) => `<tr><th>${title}</th>${items.map((l) => `<td>${[...l.cost, l.stable ? 'Yes' : 'No', l.inPlace ? 'Yes' : 'No', l.use][i]}</td>`).join('')}</tr>`).join('')}</tbody>
     </table><p>Each tick advances both algorithms by one recorded step. Writes count assignments to the main array only. Playback time measures the animation, not CPU speed.</p>
     ${items
@@ -91,7 +91,7 @@ function fillRange(el) {
   el.style.setProperty('--percent', ((el.value - el.min) / (el.max - el.min)) * 100 + '%')
 }
 
-export function visualizer(items, onProgress) {
+export function visualizer(items, onProgress, navigate) {
   const [item, other] = items
   const actions = `<div class="row actions"><button id="edit">${icon('SquarePen', 17)}Edit array</button><button id="shuffle">${icon('Shuffle', 17)}Shuffle</button></div>`
   const title = other ? '<h1>Compare algorithms</h1>' : picker(item) + badge(item)
@@ -107,7 +107,7 @@ export function visualizer(items, onProgress) {
       (select.onchange = () => {
         const ids = items.map((l) => l.id)
         ids[i] = select.value
-        location.hash = (other ? 'compare/' : 'visualizer/') + ids.join('/')
+        navigate((other ? '/compare/' : '/sort/') + ids.join('/'))
       }),
   )
   const showCode = other ? null : connectGuide(item)

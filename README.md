@@ -1,5 +1,7 @@
 # SortLab
 
+[Open SortLab](https://sortlabapp.pages.dev/)
+
 An interactive sorting course built with JavaScript modules, CSS and Vite. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, Counting and Radix Sort. The app runs in the browser and bundles its own icons and fonts.
 
 ## Run locally
@@ -50,13 +52,15 @@ GitHub Actions runs `npm run check` on pushes and pull requests. The separate br
 
 ## Cloudflare deployment
 
-Connect the repository to Cloudflare Workers Builds with `main` as the production branch. Use `sortlab` as the Worker name, the repository root as the build context, `npm run build` as the build command and `npx wrangler deploy` as the deploy command. The checked-in `wrangler.jsonc` serves only the generated `dist/` directory. The site uses hash routes and requires no runtime secrets or database.
+Cloudflare Pages builds the repository root on pushes to `main`. Use `npm run build` and publish `dist/`. No database or secrets are required.
+
+The visualizer opens at `/`. Lessons, comparisons and quizzes have shareable paths such as `/sort/radix`, `/compare/quick/merge` and `/practice/heap`. Older hash links still open the same views. Pages automatically serves `index.html` for these routes when there is no top-level `404.html`. The separate Workers configuration in `wrangler.jsonc` enables the same fallback.
 
 ## Project structure
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html`, `src/main.js` | Document shell, navigation and hash routes |
+| `index.html`, `src/main.js` | Document shell, navigation and browser history |
 | `src/core/` | Sorting functions, operation recording, input generation, code examples and storage |
 | `src/content/` | Lesson data, pseudocode, exercises, glossary and quiz bank |
 | `src/features/` | Visualization, comparison, practice and progress screens |
