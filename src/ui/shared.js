@@ -7,6 +7,16 @@ import {
   Sun,
   Moon,
   ChevronDown,
+  Check,
+  Bubbles,
+  MousePointer2,
+  BetweenHorizontalStart,
+  GitMerge,
+  Split,
+  Network,
+  ListOrdered,
+  Columns3,
+  Coffee,
   Shuffle,
   SquarePen,
   Maximize,
@@ -32,7 +42,6 @@ import {
   Timer,
   BookMarked,
 } from 'lucide'
-import { lessons } from '../content/lessons.js'
 
 const icons = {
   ChartNoAxesColumn,
@@ -42,6 +51,16 @@ const icons = {
   Sun,
   Moon,
   ChevronDown,
+  Check,
+  Bubbles,
+  MousePointer2,
+  BetweenHorizontalStart,
+  GitMerge,
+  Split,
+  Network,
+  ListOrdered,
+  Columns3,
+  Coffee,
   Shuffle,
   SquarePen,
   Maximize,
@@ -85,11 +104,6 @@ export function modal(title, body) {
 export const badge = (item) => `<span class="badge ${item.level}">${item.level}</span>`
 export const heading = (title, subtitle, actions = '') =>
   `<div class="page-heading"><div><h1>${title}</h1><p>${subtitle}</p></div>${actions}</div>`
-export const picker = (item, other) => `<div class="picker">
-  <h1>${item.name}${icon('ChevronDown', 24)}</h1>
-  <select aria-label="${other ? 'Compare ' + item.name : 'Choose algorithm'}">
-    ${lessons.map((l) => `<option value="${l.id}" ${item.id === l.id ? 'selected' : ''} ${l.id === other ? 'disabled' : ''}>${l.name}</option>`).join('')}
-  </select></div>`
 export const button = (id, label, symbol) =>
   `<button class="icon" id="${id}" title="${label}" aria-label="${label}">${icon(symbol)}</button>`
 let messageTimer

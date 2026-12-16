@@ -1,6 +1,7 @@
 import { example } from '../core/example.js'
 import source from '../core/algorithms.js?raw'
 import { $, button, dialog, icon, modal, notify, properties } from './shared.js'
+import { connectDropdown, dropdown } from './dropdown.js'
 
 const sources = import.meta.glob('../content/examples/*/*.{py,cpp,java}', {
   query: '?raw',
@@ -13,6 +14,7 @@ const languages = {
   'C++': (id) => sources[`../content/examples/${id}/main.cpp`],
   Python: (id) => sources[`../content/examples/${id}/main.py`],
 }
+const marks = { JavaScript: 'JS', Java: icon('Coffee', 16), 'C++': 'C++', Python: 'Py' }
 // Keep the selected tab and language when moving from one lesson to another.
 let language = 'JavaScript'
 let showingCode = false
@@ -27,18 +29,18 @@ function highlight(line) {
   )
 }
 export function guide(item) {
+  const choices = Object.keys(languages).map((name) => ({
+    name,
+    value: name,
+    selected: name === language,
+    prefix: `<span class="language-mark" aria-hidden="true">${marks[name]}</span>`,
+  }))
   return `<aside class="guide">
   <section class="card listing">
     <div class="tabs"> <button id="pseudo" aria-pressed="true">${icon('ListTree')}Pseudocode</button>
     <div class="language">
       <button id="implementation" aria-pressed="false">${icon('CodeXml')}<span>${language}</span></button>
-      <label title="Choose code language">${icon('ChevronDown', 16)}
-        <select aria-label="Code language">
-          ${Object.keys(languages)
-            .map((name) => `<option ${language === name ? 'selected' : ''}>${name}</option>`)
-            .join('')}
-        </select>
-      </label>
+      ${dropdown('languages', 'Code language', '', choices)}
     </div>
     <div class="code-actions">
       ${button('copy', 'Copy code', 'Copy')}
@@ -92,11 +94,12 @@ export function connectGuide(item) {
     selectLine(line)
   }
   $('#pseudo').onclick = () => display(false)
-  $('#implementation').onclick = () => display(true)
-  $('.language select').onchange = (event) => {
-    language = event.target.value
+  $('#implementation').onclick = () =>
+    showingCode ? $('.language .dropdown-trigger').click() : display(true)
+  connectDropdown($('.language .dropdown-trigger'), (value) => {
+    language = value
     display(true)
-  }
+  })
   async function copy() {
     const feedback = (message) => {
       if (dialog.open && $('#copy-status')) $('#copy-status').textContent = message

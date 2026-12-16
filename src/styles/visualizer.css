@@ -379,30 +379,18 @@ dialog code {
   align-items: center;
   height: 100%;
 }
-.language label {
-  display: grid;
-  place-items: center;
-  position: relative;
-  width: 26px;
-  height: 34px;
-  border-radius: 6px;
-  color: var(--muted);
+.tabs .language .dropdown-trigger {
+  min-height: 34px;
+  width: 30px;
+  border-radius: 7px;
+  margin-left: 2px;
 }
-.language:has([aria-pressed='true']) label {
+.language:has([aria-pressed='true']) .dropdown-trigger,
+.tabs .language .dropdown-trigger:is(:hover, [aria-expanded='true']) {
   color: var(--brand);
 }
-.language label:hover {
-  background: var(--hover);
-}
-.language label:focus-within {
-  outline: 2px solid var(--brand);
-}
-.language select {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
+.tabs .language .dropdown-trigger:is(:hover, [aria-expanded='true']) {
+  background: var(--selected);
 }
 .listing {
   container-type: inline-size;
@@ -417,7 +405,8 @@ dialog code {
   }
 }
 @container (max-width:345px) {
-  .tabs button:not(.icon) svg {
+  .tabs #implementation svg,
+  .tabs #pseudo svg {
     display: none;
   }
 }

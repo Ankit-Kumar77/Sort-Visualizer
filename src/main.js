@@ -1,4 +1,5 @@
 import './styles/base.css'
+import './styles/dropdown.css'
 import './styles/visualizer.css'
 import './styles/academy.css'
 import { lookup, lessons } from './content/lessons.js'

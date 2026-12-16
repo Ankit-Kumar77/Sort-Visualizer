@@ -74,6 +74,27 @@ async (page) => {
   await btn('Expand chart').waitFor()
   await page.getByRole('combobox', { name: 'Speed' }).selectOption('16')
   const language = page.getByRole('combobox', { name: 'Code language' })
+  const algorithm = page.getByRole('combobox', { name: 'Choose algorithm' })
+  const list = page.getByRole('listbox')
+  const option = (name) => list.getByRole('option', { name, exact: true })
+  const choose = async (trigger, name) => {
+    await trigger.click()
+    await option(name).click({timeout: 3000})
+    await list.waitFor({state:'hidden', timeout: 2000})
+  }
+  await algorithm.press('Enter')
+  await page.keyboard.press('End')
+  check(await algorithm.getAttribute('aria-activedescendant') === await option('Radix Sort').getAttribute('id'), 'End should highlight the last algorithm')
+  await page.keyboard.press('Escape')
+  check(!await list.isVisible() && page.url() === home, 'Escape should cancel the selection')
+  await language.press('p')
+  await page.keyboard.press('Enter')
+  await btn('Python').waitFor({timeout:2500})
+  await language.click()
+  await page.locator('.complexity h2').click()
+  check(!await list.isVisible(), 'Outside click should close language options')
+  await choose(language, 'JavaScript')
+  await btn('Pseudocode').click()
   for (const id of [
     'bubble',
     'selection',
@@ -84,11 +105,11 @@ async (page) => {
     'counting',
     'radix',
   ]) {
-    await page.getByRole('combobox', { name: 'Choose algorithm' }).selectOption(id)
+    await choose(algorithm, id[0].toUpperCase() + id.slice(1) + ' Sort')
     if(id === 'bubble') await btn('JavaScript').click()
     else await btn('Python').waitFor({timeout:2500})
     for(const name of ['JavaScript', 'Java', 'C++', 'Python']){
-      if(await language.inputValue() !== name) await language.selectOption(name)
+      await choose(language, name)
       const text = await page.locator('code').textContent()
       const signature = name === 'Python' ? 'def '+id+'_sort' :
         name === 'JavaScript' ? 'function '+id+'Sort' : 'void '+id+'Sort'
@@ -111,6 +132,12 @@ async (page) => {
     )
   }
   await link('Compare').click()
+  const first = page.getByRole('combobox', { name: 'Compare Radix Sort' })
+  await first.click()
+  check(await option('Merge Sort').isDisabled(), 'Comparison must prevent duplicate algorithms')
+  await first.press('Home')
+  await first.press('Enter')
+  check(page.url() === home+'compare/bubble/merge', 'Wrong algorithm after comparison selection')
   await assertCharts(2)
   await slider.press('End')
   await btn('Replay').waitFor()
@@ -121,6 +148,14 @@ async (page) => {
     )
   }
   await page.setViewportSize({ width: 390, height: 844 })
+  const second = page.getByRole('combobox', { name: 'Compare Merge Sort' })
+  await second.press('Enter')
+  await second.press('Home')
+  check(await second.getAttribute('aria-activedescendant') === await option('Selection Sort').getAttribute('id'), 'Keyboard navigation must skip disabled choices')
+  await second.press('Tab')
+  check(!await list.isVisible(), 'Tab should close the comparison menu')
+  await choose(second, 'Quick Sort')
+  check(page.url() === home+'compare/bubble/quick', 'Mobile selection changed the wrong chart')
   await assertCharts(2)
   await assertLayout()
   await link('Practice').click()
@@ -149,9 +184,15 @@ async (page) => {
   await btn('Switch to dark theme').waitFor()
   await link('Visualizer').click()
   await btn('Play').waitFor()
+  await choose(language, 'JavaScript')
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
-    if(await language.inputValue() !== 'JavaScript') await language.selectOption('JavaScript')
+    for(const trigger of [algorithm,language]){
+      await trigger.click()
+      const rect = await list.boundingBox()
+      check(rect && rect.x >= 0 && rect.x+rect.width <= width && rect.y >= 0 && rect.y+rect.height <= 900, 'Offscreen dropdown at '+width)
+      await page.keyboard.press('Escape')
+    }
     check(await page.locator('.tabs').evaluate(el=>el.scrollWidth<=el.clientWidth),'Code controls overflow at '+width)
     await assertCharts(1)
     await assertLayout()
@@ -159,5 +200,5 @@ async (page) => {
   await btn('Switch to dark theme').click()
   page.off('pageerror', onError)
   check(errors.length === 0, errors.join('\n'))
-  return 'Passed playback for all eight algorithms, compare, validation, keyboard, quiz, persistence, themes and five viewport widths.'
+  return 'Passed dropdowns, all eight algorithms, four languages, compare, validation, keyboard, quiz, persistence, themes and five viewport widths.'
 }

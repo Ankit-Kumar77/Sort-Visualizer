@@ -328,31 +328,25 @@ main {
   gap: 18px;
 }
 .picker {
-  position: relative;
   width: fit-content;
 }
-.picker h1 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.picker button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  gap: 10px;
+  min-height: 0;
 }
-.picker svg {
+.picker button svg {
+  width: 26px;
+  height: 26px;
   color: var(--muted);
-  stroke-width: 2.5;
+  stroke-width: 2.25;
 }
-.picker:hover svg {
+.picker button:is(:hover, [aria-expanded='true']) svg {
   color: var(--brand);
-}
-.picker select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-}
-.picker:focus-within {
-  outline: 2px solid var(--brand);
-  outline-offset: 4px;
-  border-radius: 5px;
 }
 .badge {
   display: inline-flex;
@@ -529,9 +523,10 @@ textarea {
   }
   .title {
     gap: 12px;
+    flex-wrap: wrap;
   }
-  .picker h1 {
-    gap: 6px;
+  .picker button {
+    gap: 5px;
   }
   footer {
     font-size: 12px;

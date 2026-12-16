@@ -1,23 +1,37 @@
 import { trace } from '../core/trace.js'
 import { generate, parseInput, shuffle } from '../core/input.js'
 import { complete } from '../core/progress.js'
+import { lessons } from '../content/lessons.js'
+import { connectDropdown, dismissDropdown, dropdown } from '../ui/dropdown.js'
 import { guide, connectGuide } from '../ui/code.js'
 import { chart, drawChart } from '../ui/chart.js'
-import {
-  main,
-  $,
-  picker,
-  badge,
-  button,
-  icon,
-  modal,
-  dialog,
-  notify,
-  properties,
-} from '../ui/shared.js'
+import { main, $, badge, button, icon, modal, dialog, notify, properties } from '../ui/shared.js'
 
 let input = [64, 28, 83, 47, 16, 72, 39, 91, 54, 23, 67, 42, 78, 32, 58, 19]
 let speed = 1
+
+const symbols = {
+  bubble: 'Bubbles',
+  selection: 'MousePointer2',
+  insertion: 'BetweenHorizontalStart',
+  merge: 'GitMerge',
+  quick: 'Split',
+  heap: 'Network',
+  counting: 'ListOrdered',
+  radix: 'Columns3',
+}
+function picker(item, other) {
+  const choices = lessons.map(({ id, name, level }) => ({
+    name,
+    value: id,
+    selected: id === item.id,
+    disabled: id === other,
+    prefix: icon(symbols[id] || 'ChartNoAxesColumn'),
+    detail: `<span class="level ${level}">${id === other ? 'In use' : level}</span>`,
+  }))
+  const label = other ? 'Compare ' + item.name : 'Choose algorithm'
+  return `<h1 class="picker" aria-label="${item.name}">${dropdown('algorithms-' + item.id, label, item.name, choices)}</h1>`
+}
 
 function controls() {
   return `<div class="player">
@@ -102,13 +116,14 @@ export function visualizer(items, onProgress, navigate) {
       ? `<div class="duo">${items.map((l, i) => `<section class="card">${picker(l, items[1 - i].id)}${chart(true)}</section>`).join('')}</div>
  <section class="card wide">${controls()}</section>${comparison(items)}`
       : `<div class="workspace"><section class="card visual">${chart()}${controls()}</section>${guide(item)}</div>${notes(item)}`)
-  main.querySelectorAll('.picker select').forEach(
-    (select, i) =>
-      (select.onchange = () => {
-        const ids = items.map((l) => l.id)
-        ids[i] = select.value
-        navigate((other ? '/compare/' : '/sort/') + ids.join('/'))
-      }),
+  main.querySelectorAll('.picker button').forEach((trigger, i) =>
+    connectDropdown(trigger, (value) => {
+      if (value === items[i].id) return
+      const ids = items.map((l) => l.id)
+      ids[i] = value
+      navigate((other ? '/compare/' : '/sort/') + ids.join('/'))
+      main.querySelectorAll('.picker button')[i].focus({ preventScroll: true })
+    }),
   )
   const showCode = other ? null : connectGuide(item)
   const play = $('#play'),
@@ -235,7 +250,7 @@ export function visualizer(items, onProgress, navigate) {
   function shortcuts(e) {
     if (dialog.open || e.ctrlKey || e.altKey || e.metaKey) return
     if (e.key === 'Escape' && expanded) expand()
-    if (e.target.closest('input,select,textarea,summary')) return
+    if (e.target.closest('input,select,textarea,summary,.dropdown-trigger')) return
     if (e.key === ' ' && !e.target.closest('button,a')) {
       e.preventDefault()
       toggle()
@@ -249,6 +264,7 @@ export function visualizer(items, onProgress, navigate) {
   load(input)
   document.addEventListener('keydown', shortcuts)
   return () => {
+    dismissDropdown()
     pause()
     document.body.classList.remove('locked')
     document.removeEventListener('keydown', shortcuts)
