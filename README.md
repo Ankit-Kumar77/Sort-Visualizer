@@ -1,85 +1,129 @@
-# SortLab
+<h1 align="center">SortLab</h1>
 
-[Open SortLab](https://sortlabapp.pages.dev/)
+<p align="center">
+  Explore eight sorting algorithms, one comparison, swap, or write at a time.
+</p>
 
-An interactive sorting course built with JavaScript modules, CSS and Vite. Explore Bubble, Selection, Insertion, Merge, Quick, Heap, Counting and Radix Sort. The app runs in the browser and bundles its own icons and fonts.
+<p align="center">
+  <strong><a href="https://sortlabapp.pages.dev/">Open SortLab</a></strong> ·
+  <a href="https://sortlabapp.pages.dev/learn">Browse lessons</a> ·
+  <a href="https://sortlabapp.pages.dev/compare/quick/merge">Compare two sorts</a> ·
+  <a href="https://sortlabapp.pages.dev/practice">Take a quiz</a>
+</p>
+
+[![SortLab homepage showing Bubble Sort comparing 67 and 42, with three values in their final positions and the active pseudocode line highlighted](docs/images/sortlab-home.png)](https://sortlabapp.pages.dev/)
+
+## Try it in a minute
+
+**Can two algorithms make the same number of comparisons but different numbers of swaps?**
+
+1. Open [Bubble Sort vs. Selection Sort](https://sortlabapp.pages.dev/compare/bubble/selection).
+2. Choose **Edit array**, enter `5, 4, 3, 2, 1`, then select **Apply array**.
+3. Press **Play** and watch the counters. Both algorithms make **10 comparisons**. Bubble Sort swaps adjacent values **10 times**, while Selection Sort puts each minimum in place with **2 swaps** in total.
+
+Try the same experiment with `1, 2, 3, 4, 5`. Which algorithm spots that the array is already sorted?
+
+## Explore the visualizer
+
+- **Follow the code.** Step forward or backward to see the active line of pseudocode and an explanation of what changed. Switch to JavaScript, Python, Java, or C++ to read and copy the implementation.
+- **Change the input.** Enter 2–100 integers from 1 to 100, shuffle the current values, or load a preset such as nearly sorted or duplicate values.
+- **Compare two approaches.** Run both algorithms on the same array. Each tick moves both sorts forward by one step until they finish. The counters measure operations, and playback speed controls the animation.
+- **Check your understanding.** Each lesson includes an experiment and a four-question quiz. [My progress](https://sortlabapp.pages.dev/progress) records completed lessons and your best scores in the current browser. No account is required.
+
+| Key | Action |
+| --- | --- |
+| <kbd>Space</kbd> | Play or pause when the page has focus |
+| <kbd>←</kbd> / <kbd>→</kbd> | Step backward or forward |
+| <kbd>R</kbd> | Return to the first step |
+| <kbd>Esc</kbd> | Close a dialog or exit the expanded view |
+
+## Algorithm guide
+
+Select a name to open the interactive lesson. The bounds below describe the implementations in [SortLab's sorting engine](src/core/algorithms.js).
+
+| Algorithm | Average time | Worst time | Stable | What to watch |
+| --- | --- | --- | :---: | --- |
+| [Bubble](https://sortlabapp.pages.dev/sort/bubble) | O(n²) | O(n²) | Yes | A pass with no swaps ends the sort. |
+| [Selection](https://sortlabapp.pages.dev/sort/selection) | O(n²) | O(n²) | No | Each pass finds the next minimum before swapping. |
+| [Insertion](https://sortlabapp.pages.dev/sort/insertion) | O(n²) | O(n²) | Yes | Each new value moves into the sorted prefix. |
+| [Merge](https://sortlabapp.pages.dev/sort/merge) | O(n log n) | O(n log n) | Yes | Two sorted halves combine into one sorted range. |
+| [Quick](https://sortlabapp.pages.dev/sort/quick) | O(n log n) | O(n²) | No | Picking the last value as pivot can leave one side empty. |
+| [Heap](https://sortlabapp.pages.dev/sort/heap) | O(n log n) | O(n log n) | No | The largest value moves from the root to the end. |
+| [Counting](https://sortlabapp.pages.dev/sort/counting) | O(n + k) | O(n + k) | Yes | Cumulative counts determine output positions. |
+| [Radix](https://sortlabapp.pages.dev/sort/radix) | O(d(n + b)) | O(d(n + b)) | Yes | Each pass handles one digit, starting with the ones place. |
+
+Here, **n** is the input length, **k** is the number of counters from zero through the largest key, **d** is the number of digits in that key, and **b** is the base (10). A [stable sort](https://sortlabapp.pages.dev/learn/glossary) preserves the relative order of equal keys.
 
 ## Run locally
 
-Use Node.js 22.14 or newer on the Node 22 line, or Node 24 LTS, with npm.
+SortLab uses JavaScript modules, CSS, and Vite. Use **Node.js 24 LTS** with npm, or Node.js 22.x starting at 22.14.
 
 ```sh
+git clone https://github.com/Ankit-Kumar77/Sort-Visualizer.git
+cd Sort-Visualizer
 npm ci
 npm run dev
 ```
 
-Open [the local site](http://127.0.0.1:5173/) or use the address Vite prints. Use the development server to resolve imports and the raw JavaScript example source.
+Open [localhost on port 5173](http://127.0.0.1:5173/) or use the address Vite prints. The app runs entirely in the browser. It needs no database, API keys, or backend server.
 
-## First lesson
+### Development checks
 
-1. Open **Visualizer**. The title is an algorithm selector. The screen starts on the first recorded operation.
-2. Use **Edit array** to load a preset or enter 2–100 integers from 1 through 100. **Shuffle** retains the values. Changing **Size** generates a fresh array.
-3. Step through a pass. The chart shows values above the bars and zero-based indices below them when there is room. The highlighted pseudocode and explanation follow the current step. Use the arrow beside **JavaScript** to choose Java, C++ or Python. The copy button copies the active example without line numbers.
-4. Open **Compare** to examine the same input under two algorithms. Pick a different algorithm using either title.
-5. Open **Learn** for the lesson library and glossary. Try the experiment in each lesson, answer the four questions in **Practice**, then check **My progress**.
-
-| Shortcut | Action |
-| --- | --- |
-| Space | Play or pause when focus is on the page |
-| Left or right arrow | Move one operation backward or forward |
-| R | Reset to the first operation |
-| Escape | Exit expanded view or close the input dialog |
-
-### Interpreting results
-
-Comparisons count decisions between keys. Each swap counts as two writes. Writes measure assignments to the main array. Auxiliary buffer writes, index checks and key-range discovery are excluded. In Compare, one tick advances each unfinished algorithm by one recorded step. Animation speed is independent of CPU performance. Fast playback can group several steps in one repaint. The step buttons and timeline can reach every recorded frame.
-
-A lesson is marked complete when its visualization reaches the end. A completed comparison credits both lessons. Quiz attempts keep the best percentage. Progress uses the existing `algorithmAcademyProgress` local storage key, including the original numeric lesson IDs. Data stays in the same browser profile and origin. Switching ports or domains starts a separate history. If storage is unavailable the app keeps progress in memory for the session.
-
-## Quality checks
+[![GitHub Actions checks](https://github.com/Ankit-Kumar77/Sort-Visualizer/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Ankit-Kumar77/Sort-Visualizer/actions/workflows/check.yml)
 
 | Command | Purpose |
 | --- | --- |
-| `npm run check` | Run ESLint, Prettier checks, unit tests and the production build |
-| `npm test` | Check algorithms, runnable examples, trace states, counts, quizzes, inputs and progress |
-| `npm run test:examples` | Run the 24 standalone Python, Java and C++ examples and check their output against each lesson's sample array |
-| `npm run test:browser` | Run the Playwright CLI smoke test in Chrome with the dev server running at port 5173 |
-| `npm run format` | Apply project formatting |
-| `npm run build` | Generate optimized static assets in `dist/` |
-| `npm run preview` | Serve the generated build locally |
+| `npm run check` | Run ESLint, Prettier checks, unit tests, and a production build. |
+| `npm test` | Test sorting, operation counts, examples, quizzes, inputs, and progress. |
+| `npm run test:examples` | Run all 24 standalone Python, Java, and C++ programs and verify their output. |
+| `npm run test:browser` | Exercise navigation, playback, comparisons, quizzes, and five viewport widths in Chrome. Start the dev server on port 5173 first. |
+| `npm run format` | Apply the project's Prettier configuration. |
+| `npm run build` | Generate the static site in `dist/`. |
+| `npm run preview` | Serve the production build locally. |
 
-GitHub Actions runs `npm run check` on pushes and pull requests. The separate browser script uses installed Google Chrome and an isolated Playwright CLI session. It tests playback of all eight algorithms, both comparison charts, keyboard controls, a complete quiz, local persistence, theme switching and five viewport widths.
+[GitHub Actions](.github/workflows/check.yml) runs `npm run check` and `npm run test:examples` on pushes and pull requests. The examples require Python 3, JDK 11 or newer, and a C++17 compiler. Set `PYTHON` or `CXX` to override the default executables.
 
-## Cloudflare deployment
+<details>
+<summary><strong>How the visualizer works</strong></summary>
 
-Cloudflare Pages builds the repository root on pushes to `main`. Use `npm run build` and publish `dist/`. No database or secrets are required.
+[The sorting functions](src/core/algorithms.js) report operations to [the trace recorder](src/core/trace.js). Each frame stores the array, active indices, pseudocode line, explanation, and running counts. Playback can jump directly to a frame without running the sort again.
 
-The visualizer opens at `/`. Lessons, comparisons and quizzes have shareable paths such as `/sort/radix`, `/compare/quick/merge` and `/practice/heap`. Older hash links still open the same views. Pages automatically serves `index.html` for these routes when there is no top-level `404.html`. The separate Workers configuration in `wrangler.jsonc` enables the same fallback.
+A swap counts as two writes to the main array. The counters exclude writes to temporary buffers, index checks, and key-range discovery. Reaching the last frame completes the lesson. Finishing a comparison credits both lessons.
 
-## Project structure
+The JavaScript examples come from the same functions that drive playback. The [standalone programs](src/content/examples/) supply the Python, Java, and C++ listings. Switching languages changes the code you see while the JavaScript engine continues to drive the chart.
+
+Scores, lesson completion, and theme preferences stay in local storage under `algorithmAcademyProgress`. Each browser profile and site address has its own history. When storage is unavailable, progress lasts for the current session.
+
+</details>
+
+<details>
+<summary><strong>Project structure and contributing a lesson</strong></summary>
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html`, `src/main.js` | Document shell, navigation and browser history |
-| `src/core/` | Sorting functions, operation recording, input generation, code examples and storage |
-| `src/content/` | Lesson data, pseudocode, exercises, glossary and quiz bank |
-| `src/features/` | Visualization, comparison, practice and progress screens |
-| `src/ui/` | Shared controls, chart rendering and code viewer |
-| `src/styles/` | Theme variables, layouts and responsive component styles |
-| `public/` | Brand mark and favicon |
-| `tests/` | Node tests and the Playwright CLI scenario |
-| `docs/archive/` | Historical notes from the earlier Algorithm Academy version |
+| [index.html](index.html) and [src/main.js](src/main.js) | Page shell, navigation, and browser history |
+| [src/core/](src/core/) | Algorithms, operation recording, inputs, code examples, and storage |
+| [src/content/](src/content/) | Lessons, pseudocode, standalone programs, glossary, and quiz bank |
+| [src/features/](src/features/) | Visualizer, comparisons, quizzes, and progress |
+| [src/ui/](src/ui/) and [src/styles/](src/styles/) | Chart rendering, code viewer, controls, themes, and responsive layouts |
+| [tests/](tests/) | Unit tests, example checks, and the Playwright scenario |
 
-### Running the examples
+To add a sorting method, name the function after the lesson ID followed by `Sort`. Put each optional `record?.(...)` call on its own statement so the code viewer can remove it. Its first argument is the one-based pseudocode line number.
 
-Each folder under `src/content/examples/` contains a complete `Main.java`, `main.cpp` and `main.py` program. The page displays the same source files that the example tests run. JavaScript examples come from the visualization engine. Switching languages changes the listing while the same JavaScript engine continues to animate the array.
+Append the lesson to [lessons.js](src/content/lessons.js) to preserve existing progress IDs. Add the quiz, sample programs, and tests. Update the progress limits, lesson totals, and browser scenario before running the checks above.
 
-The example tests use Python 3, JDK 11 or newer and a C++17 compiler. Set `PYTHON` or `CXX` to override the default executable paths. These tools are only needed to run the examples locally.
+</details>
 
-### Adding a sorting method
+<details>
+<summary><strong>Cloudflare Pages deployment</strong></summary>
 
-Add the function to `src/core/algorithms.js` using the lesson ID followed by `Sort`. Keep each optional `record?.(...)` call in its own statement. The viewer removes these calls from the source to create the runnable example. The first argument is the one-based line in the lesson’s pseudocode. Add lesson and question entries, retain the existing lesson ID order, and update the progress bounds and browser scenario for the new method. Run both quality checks before merging.
+Cloudflare Pages builds the repository root on pushes to `main`. The build command is `npm run build` and the output directory is `dist/`.
 
-## Credits
+The visualizer opens at `/`. Pages serves `index.html` for lesson and quiz paths when the build has no top-level `404.html`. Older hash links still work. The separate [Workers configuration](wrangler.jsonc) enables the same fallback.
 
-Created by [Ankit](https://github.com/Ankit-Kumar77) · [LinkedIn](https://www.linkedin.com/in/ankit-kumarrr). Icons by Lucide. DM Sans and JetBrains Mono are bundled through Fontsource.
+</details>
+
+---
+
+Built by [Ankit](https://github.com/Ankit-Kumar77) · [LinkedIn](https://www.linkedin.com/in/ankit-kumarrr)<br>
+Icons by [Lucide](https://lucide.dev/) · DM Sans and JetBrains Mono via [Fontsource](https://fontsource.org/)
